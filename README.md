@@ -1,98 +1,172 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Boonese Gaming: QA & Performance Testing
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+Proyek QA / Performance Engineering untuk **Boonese Gaming**, marketplace game key digital berbasis NestJS dan SQLite.
+Repositori ini berisi unit testing, load testing, telemetri Prometheus, dan dashboard Grafana.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Daftar Isi
 
-## Description
+- [Tech Stack](#tech-stack)
+- [Menjalankan Aplikasi](#menjalankan-aplikasi)
+- [Task 1: Unit Testing (Jest)](#task-1-unit-testing-jest)
+- [Task 2: Load Testing (k6)](#task-2-load-testing-k6)
+- [Task 3: Prometheus Metrics](#task-3-prometheus-metrics)
+- [Task 4: Grafana Dashboard](#task-4-grafana-dashboard)
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## Tech Stack
 
-## Project setup
+| Tools | Versi |
+|---|---|
+| Node.js | 22.16.0 |
+| NestJS | 11.0.12 |
+| Grafana k6 | 2.0.0 |
+| Prometheus | 3.12.0 |
+| Grafana OSS | 13.0.2 |
+
+## Menjalankan Aplikasi
 
 ```bash
-$ npm install
+# install dependency
+npm install
+
+# jalankan aplikasi
+npm run start:dev
 ```
 
-## Compile and run the project
+Aplikasi berjalan di **http://localhost:3030**. Cek dengan membuka `http://localhost:3030/games`.
+
+---
+
+## Task 1: Unit Testing (Jest)
+
+> 📝 **Bagian ini diisi oleh Orang 1.**
+
+**File:** `src/<isi nama file test>`
+
+### Skenario
+
+| No | Skenario | Request | Ekspektasi |
+|---|---|---|---|
+| 1 | Successful purchase | `POST /transactions/purchase` dengan `user_id` dan `game_id` valid | Status 201, `keyCode` ada di response, status key di database menjadi `SOLD` |
+| 2 | Out of stock | `POST /transactions/purchase` untuk game tanpa key `AVAILABLE` | Status 400, tidak ada record baru di tabel `transactions` |
+| 3 | Game not found | Request untuk game yang tidak ada | Status 404 |
+
+### Cara Menjalankan
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+npm run test
 ```
 
-## Run tests
+### Hasil Pengujian
+
+<!-- TODO: isi hasil test (jumlah test passed/failed), tempel screenshot output Jest -->
+
+---
+
+## Task 2: Load Testing (k6)
+
+**File:** [`test-load.js`](./test-load.js)
+
+### Prasyarat
+
+- [k6](https://grafana.com/docs/k6/latest/set-up/install-k6/) terinstal (`k6 version`)
+- Aplikasi sedang berjalan di `http://localhost:3030`
+
+### Konfigurasi
+
+| Parameter | Nilai |
+|---|---|
+| Ramp-up | 0 → 50 VU selama 15 detik |
+| Steady load | 50 VU selama 30 detik |
+| Ramp-down | 50 → 0 VU selama 15 detik |
+| Total durasi | 60 detik |
+| Skenario | `GET /games`, lalu `sleep(0.5)` |
+
+### Threshold
+
+| Metrik | Kriteria |
+|---|---|
+| `http_req_duration` | p(95) < 250 ms |
+| `http_req_failed` | rate < 2% |
+
+### Cara Menjalankan
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+k6 run test-load.js
 ```
 
-## Deployment
+### Hasil Pengujian
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+| Metrik | Hasil |
+|---|---|
+| `http_req_duration` (avg) | 1.25 ms |
+| `http_req_duration` (p90) | 1.81 ms |
+| `http_req_duration` (p95) | **2.04 ms** ✅ |
+| `http_req_duration` (max) | 4.41 ms |
+| `http_req_failed` | **0.00%** (0 dari 4525) ✅ |
+| `checks` (status 200) | 100% (4525 dari 4525) ✅ |
+| Total request | 4525 (≈ 75 req/s) |
+| Total iterasi | 4525 |
+| VU maksimum | 50 ✅ |
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+**Kesimpulan:** seluruh threshold terpenuhi. Endpoint `GET /games` stabil pada beban 50 pengguna bersamaan, tanpa request gagal dan dengan waktu respons p(95) sebesar 2.04 ms.
+
+---
+
+## Task 3: Prometheus Metrics
+
+> 📝 **Bagian ini diisi oleh Orang 3.**
+
+**File:** `src/<isi nama metrics service>` dan `prometheus.yml`
+
+### Metrics Service
+
+- Endpoint: `http://localhost:3030/metrics`
+- Metrik yang dikumpulkan: memory, uptime, CPU
+
+<!-- TODO: jelaskan singkat cara kerja metrics service dan nama metrik yang diekspos -->
+
+### Konfigurasi Prometheus
+
+| Parameter | Nilai |
+|---|---|
+| Scrape interval | 5 detik |
+| Target | `localhost:3030` |
+
+### Cara Menjalankan
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+# TODO: isi perintah menjalankan Prometheus
+prometheus --config.file=prometheus.yml
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+Prometheus UI: `http://localhost:9090`
 
-## Resources
+### Hasil
 
-Check out a few resources that may come in handy when working with NestJS:
+<!-- TODO: tempel screenshot halaman Status > Targets (UP) dan contoh query -->
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+---
 
-## Support
+## Task 4: Grafana Dashboard
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+> 📝 **Bagian ini diisi oleh Orang 4.**
 
-## Stay in touch
+**File:** `boonese-gaming-dashboard.json`
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+### Setup
 
-## License
+1. Jalankan Grafana (`http://localhost:3000`)
+2. Tambahkan data source **Prometheus** (`http://localhost:9090`)
+3. Import `boonese-gaming-dashboard.json` lewat **Dashboards > New > Import**
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+### Panel
+
+| Panel | Visualisasi | Satuan / Format | Query PromQL |
+|---|---|---|---|
+| Memory Usage | Gauge | MB | <!-- TODO --> |
+| Process Uptime | Stat | WW days, XX hours, YY minutes, ZZ seconds | <!-- TODO --> |
+| System CPU Usage | Time Series | Percent (%) | <!-- TODO --> |
+
+### Hasil
+
+<!-- TODO: tempel screenshot dashboard, idealnya saat load test k6 sedang berjalan -->
