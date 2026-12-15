@@ -159,14 +159,18 @@ Prometheus UI: `http://localhost:9090`
 2. Tambahkan data source **Prometheus** (`http://localhost:9090`)
 3. Import `boonese-gaming-dashboard.json` lewat **Dashboards > New > Import**
 
+   Dashboard di-export dengan opsi **Export for sharing externally**, jadi saat import Grafana akan meminta memilih data source Prometheus.
+
 ### Panel
 
 | Panel | Visualisasi | Satuan / Format | Query PromQL |
 |---|---|---|---|
-| Memory Usage | Gauge | MB | <!-- TODO --> |
-| Process Uptime | Stat | WW days, XX hours, YY minutes, ZZ seconds | <!-- TODO --> |
-| System CPU Usage | Time Series | Percent (%) | <!-- TODO --> |
+| Memory Usage | Gauge | MB (decmbytes) | `process_resident_memory_bytes{job="prometheus"} / 1024 / 1024` |
+| Process Uptime | Stat | WW hari, XX jam, YY menit, ZZ detik (dtdhms) | `time() - process_start_time_seconds{job="prometheus"}` |
+| System CPU Usage | Time Series | Percent (0-100) | `rate(process_cpu_seconds_total{job="prometheus"}[1m]) * 100` |
 
 ### Hasil
 
-<!-- TODO: tempel screenshot dashboard, idealnya saat load test k6 sedang berjalan -->
+![Dashboard Grafana saat load test k6](documentations/grafana-dashboard-load.png)
+
+Screenshot diambil saat pengujian k6 berjalan sehingga panel System CPU Usage terlihat naik.
