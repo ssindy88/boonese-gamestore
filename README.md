@@ -36,25 +36,25 @@ Aplikasi berjalan di **http://localhost:3030**. Cek dengan membuka `http://local
 
 ---
 
+
+> 📝 
+
 ## Task 1: Unit Testing (Jest)
 
-> 📝 **Bagian ini diisi oleh Orang 1.**
-
-**File:** `src/<isi nama file test>`
+**File:** [`src/transactions/transactions.controller.spec.ts`](./src/transactions/transactions.controller.spec.ts)
 
 ### Skenario
 
 | No | Skenario | Request | Ekspektasi |
 |---|---|---|---|
-| 1 | Successful purchase | `POST /transactions/purchase` dengan `user_id` dan `game_id` valid | Status 201, `keyCode` ada di response, status key di database menjadi `SOLD` |
+| 1 | Successful purchase | `POST /transactions/purchase` dengan `userId` dan `gameId` valid | Status 201, `key` ada di response, status key di database menjadi `SOLD` |
 | 2 | Out of stock | `POST /transactions/purchase` untuk game tanpa key `AVAILABLE` | Status 400, tidak ada record baru di tabel `transactions` |
-| 3 | Game not found | Request untuk game yang tidak ada | Status 404 |
+| 3 | Game not found | Request untuk `gameId` yang tidak ada di database | Status 404 |
 
 ### Cara Menjalankan
 
 ```bash
-npm run test
-```
+npm test
 
 ### Hasil Pengujian
 
