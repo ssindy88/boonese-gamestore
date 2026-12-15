@@ -95,4 +95,22 @@ Nest is an MIT-licensed open source project. It can grow thanks to the sponsors 
 
 ## License
 
+<<<<<<< HEAD
+   Dashboard di-export dengan opsi **Export for sharing externally**, jadi saat import Grafana akan meminta memilih data source Prometheus.
+
+### Panel
+
+| Panel | Visualisasi | Satuan / Format | Query PromQL |
+|---|---|---|---|
+| Memory Usage | Gauge | MB (decmbytes) | `process_resident_memory_bytes{job="prometheus"} / 1024 / 1024` |
+| Process Uptime | Stat | WW hari, XX jam, YY menit, ZZ detik (dtdhms) | `time() - process_start_time_seconds{job="prometheus"}` |
+| System CPU Usage | Time Series | Percent (0-100) | `rate(process_cpu_seconds_total{job="prometheus"}[1m]) * 100` |
+
+### Hasil
+
+![Dashboard Grafana saat load test k6](documentations/grafana-dashboard-load.png)
+
+Screenshot diambil saat pengujian k6 berjalan sehingga panel System CPU Usage terlihat naik.
+=======
 Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+>>>>>>> origin/main
