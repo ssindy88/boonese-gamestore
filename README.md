@@ -36,10 +36,9 @@ Aplikasi berjalan di **http://localhost:3030**. Cek dengan membuka `http://local
 
 ---
 
+## Task 1: Unit Testing (Jest)
 
 > 📝 
-
-## Task 1: Unit Testing (Jest)
 
 **File:** [`src/transactions/transactions.controller.spec.ts`](./src/transactions/transactions.controller.spec.ts)
 
@@ -47,18 +46,24 @@ Aplikasi berjalan di **http://localhost:3030**. Cek dengan membuka `http://local
 
 | No | Skenario | Request | Ekspektasi |
 |---|---|---|---|
-| 1 | Successful purchase | `POST /transactions/purchase` dengan `userId` dan `gameId` valid | Status 201, `key` ada di response, status key di database menjadi `SOLD` |
+| 1 | Successful purchase | `POST /transactions/purchase` dengan `user_id` dan `game_id` valid | Status 201, `keyCode` ada di response, status key di database menjadi `SOLD` |
 | 2 | Out of stock | `POST /transactions/purchase` untuk game tanpa key `AVAILABLE` | Status 400, tidak ada record baru di tabel `transactions` |
-| 3 | Game not found | Request untuk `gameId` yang tidak ada di database | Status 404 |
+| 3 | Game not found | Request untuk game yang tidak ada | Status 404 |
 
 ### Cara Menjalankan
 
 ```bash
+# menjalankan seluruh unit test
 npm test
+
+# (opsional) menjalankan unit test beserta laporan code coverage
+npm run test:cov
+```
 
 ### Hasil Pengujian
 
-<!-- TODO: isi hasil test (jumlah test passed/failed), tempel screenshot output Jest -->
+<img width="1920" height="1080" alt="Unit_test_coverage" src="https://github.com/user-attachments/assets/8336b378-7593-4cd4-8e51-ad57c1b36434" />
+
 
 ---
 
