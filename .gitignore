@@ -11,3 +11,6 @@ coverage/
 # logs & env
 *.log
 .env
+# Local tool data
+data/
+.DS_Store

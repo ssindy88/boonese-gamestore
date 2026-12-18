@@ -21,13 +21,13 @@
       "type": "grafana",
       "id": "grafana",
       "name": "Grafana",
-      "version": "13.2.2"
+      "version": "13.0.2"
     },
     {
       "type": "datasource",
       "id": "prometheus",
       "name": "Prometheus",
-      "version": "13.3.2"
+      "version": "1.0.0"
     },
     {
       "type": "panel",
@@ -133,7 +133,7 @@
         "sparkline": true,
         "textMode": "auto"
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.0.2",
       "targets": [
         {
           "datasource": {
@@ -173,7 +173,7 @@
               }
             ]
           },
-          "unit": "dtdhms"
+          "unit": "dtdurations"
         },
         "overrides": []
       },
@@ -201,7 +201,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.0.2",
       "targets": [
         {
           "datasource": {
@@ -307,7 +307,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.0.2",
       "targets": [
         {
           "datasource": {
@@ -353,6 +353,6 @@
   "timezone": "browser",
   "title": "Boonese Gaming",
   "uid": "adr6rjq",
-  "version": 4,
+  "version": 5,
   "weekStart": ""
 }
