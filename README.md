@@ -139,7 +139,7 @@ k6 run test-load.js
 
 ## Task 3: Prometheus Metrics
 
-**File:** `src/<isi nama metrics service>` dan `prometheus.yml`
+**File:** `src/metrics/metrics.service.ts` dan `prometheus.yml`
 
 ### Metrics Service
 
