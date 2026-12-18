@@ -171,7 +171,7 @@ Prometheus UI: `http://localhost:9090`
 | Panel | Visualisasi | Satuan / Format | Query PromQL |
 |---|---|---|---|
 | Memory Usage | Gauge | MB (decmbytes) | `process_resident_memory_bytes{job="prometheus"} / 1024 / 1024` |
-| Process Uptime | Stat | WW hari, XX jam, YY menit, ZZ detik (dtdhms) | `time() - process_start_time_seconds{job="prometheus"}` |
+| Process Uptime | Stat | Duration (s): hari, jam, menit, detik | `time() - process_start_time_seconds{job="prometheus"}` |
 | System CPU Usage | Time Series | Percent (0-100) | `rate(process_cpu_seconds_total{job="prometheus"}[1m]) * 100` |
 
 ### Hasil
