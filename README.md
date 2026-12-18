@@ -38,17 +38,18 @@ Aplikasi berjalan di **http://localhost:3030**. Cek dengan membuka `http://local
 
 ## Task 1: Unit Testing (Jest)
 
-> 📝 
-
 **File:** [`src/transactions/transactions.controller.spec.ts`](./src/transactions/transactions.controller.spec.ts)
 
 ### Skenario
 
 | No | Skenario | Request | Ekspektasi |
 |---|---|---|---|
-| 1 | Successful purchase | `POST /transactions/purchase` dengan `user_id` dan `game_id` valid | Status 201, `keyCode` ada di response, status key di database menjadi `SOLD` |
+| 1 | Successful purchase | `POST /transactions/purchase` dengan `userId` dan `gameId` valid | Status 201, `key` ada di response, status key di database menjadi `SOLD` |
 | 2 | Out of stock | `POST /transactions/purchase` untuk game tanpa key `AVAILABLE` | Status 400, tidak ada record baru di tabel `transactions` |
-| 3 | Game not found | Request untuk game yang tidak ada | Status 404 |
+| 3 | Game not found | Request untuk gameId yang tidak ada di database | Status 404 |
+
+> **Catatan:** Pada deskripsi soal disebutkan properti `keyCode`, namun pada implementasi asli `src/transactions/transactions.service.ts` bawaan proyek (belum pernah diubah sejak *initial commit*), endpoint `POST /transactions/purchase` mengembalikan properti bernama `key` (`{ transactionId, game, key }`). Oleh karena itu, assertion pada unit test disesuaikan menggunakan `response.body.key`.
+
 
 ### Cara Menjalankan
 
@@ -62,7 +63,16 @@ npm run test:cov
 
 ### Hasil Pengujian
 
+| Metrik | Hasil |
+|---|---|
+| Test Suites | **1 passed**, 1 total ✅ |
+| Tests | **3 passed**, 3 total ✅ |
+| Waktu Eksekusi | ~1.70 s |
+
 <img width="1920" height="1080" alt="Unit_test_coverage" src="https://github.com/user-attachments/assets/8336b378-7593-4cd4-8e51-ad57c1b36434" />
+
+**Kesimpulan:** seluruh skenario unit testing pada alur transaksi pembelian game key berjalan sesuai spesifikasi dan lulus pengujian tanpa error.
+
 
 
 ---
