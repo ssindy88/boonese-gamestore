@@ -123,13 +123,14 @@ k6 run test-load.js
 | Total iterasi | 4525 |
 | VU maksimum | 50 ✅ |
 
+> **Catatan:** Hasil pengujian di atas merupakan hasil dari satu kali (*single run*) eksekusi k6. Nilai metrik seperti response time, jumlah request, dan throughput dapat berbeda pada setiap pengujian karena dipengaruhi oleh kondisi sistem, beban server, serta penggunaan sumber daya saat pengujian berlangsung. Oleh karena itu, hasil tersebut merepresentasikan performa aplikasi pada saat pengujian dilakukan, bukan nilai yang selalu tetap.
+
 **Kesimpulan:** seluruh threshold terpenuhi. Endpoint `GET /games` stabil pada beban 50 pengguna bersamaan, tanpa request gagal dan dengan waktu respons p(95) sebesar 2.04 ms.
+
 
 ---
 
 ## Task 3: Prometheus Metrics
-
-> 📝 **Bagian ini diisi oleh Orang 3.**
 
 **File:** `src/<isi nama metrics service>` dan `prometheus.yml`
 
@@ -150,7 +151,7 @@ k6 run test-load.js
 ### Cara Menjalankan
 
 ```bash
-# TODO: isi perintah menjalankan Prometheus
+# perintah menjalankan Prometheus
 prometheus --config.file=prometheus.yml
 ```
 
@@ -163,8 +164,6 @@ Prometheus UI: `http://localhost:9090`
 ---
 
 ## Task 4: Grafana Dashboard
-
-> 📝 **Bagian ini diisi oleh Orang 4.**
 
 **File:** `boonese-gaming-dashboard.json`
 
