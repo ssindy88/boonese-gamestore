@@ -173,7 +173,7 @@
               }
             ]
           },
-          "unit": "dtdurations"
+          "unit": "dtdhms"
         },
         "overrides": []
       },
@@ -353,6 +353,6 @@
   "timezone": "browser",
   "title": "Boonese Gaming",
   "uid": "adr6rjq",
-  "version": 5,
+  "version": 6,
   "weekStart": ""
 }
