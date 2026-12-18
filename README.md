@@ -69,6 +69,8 @@ npm run test:cov
 | Tests | **3 passed**, 3 total ✅ |
 | Waktu Eksekusi | ~1.70 s |
 
+### Screenshot Hasil Pengujian
+
 <img width="1920" height="1080" alt="Unit_test_coverage" src="https://github.com/user-attachments/assets/8336b378-7593-4cd4-8e51-ad57c1b36434" />
 
 **Kesimpulan:** seluruh skenario unit testing pada alur transaksi pembelian game key berjalan sesuai spesifikasi dan lulus pengujian tanpa error.
@@ -123,6 +125,11 @@ k6 run test-load.js
 | Total iterasi | 4525 |
 | VU maksimum | 50 ✅ |
 
+### Screenshot Hasil Pengujian
+
+<img src="./documentations/test-load-result1.png" width="800" alt="k6 Load Test Result">
+<img src="./documentations/test-load-result2.png" width="800" alt="k6 Load Test Result">
+
 > **Catatan:** Hasil pengujian di atas merupakan hasil dari satu kali (*single run*) eksekusi k6. Nilai metrik seperti response time, jumlah request, dan throughput dapat berbeda pada setiap pengujian karena dipengaruhi oleh kondisi sistem, beban server, serta penggunaan sumber daya saat pengujian berlangsung. Oleh karena itu, hasil tersebut merepresentasikan performa aplikasi pada saat pengujian dilakukan, bukan nilai yang selalu tetap.
 
 **Kesimpulan:** seluruh threshold terpenuhi. Endpoint `GET /games` stabil pada beban 50 pengguna bersamaan, tanpa request gagal dan dengan waktu respons p(95) sebesar 2.04 ms.
@@ -138,6 +145,8 @@ k6 run test-load.js
 
 - Endpoint: `http://localhost:3030/metrics`
 - Metrik yang dikumpulkan: memory, uptime, CPU
+
+Endpoint `/metrics` menampilkan metrics aplikasi dalam format Prometheus exposition format, yang terdiri dari HELP, TYPE, dan nilai aktual setiap metric.
 
 <!-- TODO: jelaskan singkat cara kerja metrics service dan nama metrik yang diekspos -->
 
@@ -157,9 +166,15 @@ prometheus --config.file=prometheus.yml
 
 Prometheus UI: `http://localhost:9090`
 
-### Hasil
+### Hasil Metrics Endpoint
 
 <!-- TODO: tempel screenshot halaman Status > Targets (UP) dan contoh query -->
+
+<img src="./documentations/test prometheus.png" width="800" alt="k6 Load Test Result">
+
+### Screenshot Hasil Pengujian
+
+<img src="./documentations/Test_prometheus.result.png" width="800" alt="k6 Load Test Result">
 
 ---
 
@@ -183,7 +198,7 @@ Prometheus UI: `http://localhost:9090`
 | Process Uptime | Stat | Duration (s): hari, jam, menit, detik | `time() - process_start_time_seconds{job="prometheus"}` |
 | System CPU Usage | Time Series | Percent (0-100) | `rate(process_cpu_seconds_total{job="prometheus"}[1m]) * 100` |
 
-### Hasil
+### Screenshot Hasil Pengujian
 
 ![Dashboard Grafana saat load test k6](documentations/grafana-dashboard-load.png)
 
